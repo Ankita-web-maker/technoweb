@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SWEET'S VILLA</title>
+
+<style>
+body {
+    margin: 0;
+    text-align: center;
+    font-family: 'TT Alientz', sans-serif;
+}   
+
+.top-section {
+    background-image: url("https://img.freepik.com/premium-photo/diwali-diya-red-background-sweets-mithai-indian-thali-arranged-decorative-background_239950-190.jpg?w=826");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    padding: 40px 0;
+    position: relative;
+}
+
+.bottom-section {
+    background-image: url("https://tse4.mm.bing.net/th/id/OIP.gTCtT2zuNn1ql6BSWf50JAHaE8?r=0&w=750&h=500&rs=1&pid=ImgDetMain&o=7&rm=3");
+    background-size: cover;
+    background-position: center;
+    background-repeat: repeat;
+    background-attachment: fixed;
+    padding: 40px 0;
+    margin-bottom: 20px;
+}
+
+header {
+    display: inline-block;
+    background: #d81b60;
+    font-family: cursive;
+    color: white;
+    text-align: center;
+    padding: 15px 30px;
+    border-radius: 15px;
+    margin: 5px auto;
+}
+    
+nav {
+    display: inline-block;
+    background: #5c4e2c;
+    padding: 8px 20px;
+    border-radius: 25px;
+    margin: 10px auto;
+}
+
+nav a, nav button {
+    color: white;
+    text-decoration: none;
+    padding: 8px 15px;
+    margin: 0 5px;
+    font-size: 16px;
+    font-weight: bold;
+    display: inline-block;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.offer {
+    background: #ffeb3b;
+    color: red;
+    text-align: center;
+    padding: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    width: 70%;
+    margin: 15px auto;
+    border-radius: 30px;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    width: 280px;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    text-align: center;
+    padding-bottom: 15px;
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card h3 {
+    margin: 10px 0 5px;
+}
+
+.card p {
+    margin: 5px 0 10px;
+}
+
+button {
+    background: #e91e63;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #c2185b;
+}
+
+footer {
+    background: #d81b60;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+/* ==========================================================================
+   NEW & UPDATED SIDE-CART DRAWER CSS
+   ========================================================================== */
+#cartBox {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 350px;
+    height: 100%;
+    background: white;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    /* Slide out completely to the right by default */
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+}
+
+/* This class slides the cart into view */
+#cartBox.open {
+    transform: translateX(0);
+}
+
+.cart-header {
+    background: #d81b60;
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cart-header h3 {
+    margin: 0;
+}
+
+.close-cart-btn {
+    background: none;
+    color: white;
+    font-size: 24px;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+#cartItems {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+}
+
+.cart-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-footer {
+    padding: 15px;
+    border-top: 2px solid #d81b60;
+    background: #fff;
+}
+
+.cart-footer select, .cart-footer button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    box-sizing: border-box;
+}
+
+/* Dark Background Overlay */
+.cart-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    display: none;
+}
+
+.cart-overlay.open {
+    display: block;
+}
+
+@media (max-width: 400px) {
+    #cartBox {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Dimmer Overlay -->
+<div id="cartOverlay" class="cart-overlay" onclick="toggleCart()"></div>
+
+<!-- Sliding Cart Drawer Column Container -->
+<div id="cartBox">
+    <div class="cart-header">
+        <h3>🛒 Shopping Cart</h3>
+        <button class="close-cart-btn" onclick="toggleCart()">&times;</button>
+    </div>
+
+    <div id="cartItems">
+        <!-- Javascript dynamically injects items here -->
+    </div>
+
+    <div class="cart-footer">
+        <h3 style="margin: 0 0 10px 0;">Total: ₹<span id="total">0</span></h3>
+        <select id="payment">
+            <option>Select Payment</option>
+            <option>Cash</option>
+            <option>UPI</option>
+            <option>Card</option>
+        </select>
+        <button onclick="checkout()">Checkout</button>
+    </div>
+</div>
+
+<div class="top-section">
+    <div class="top-bar">
+        <header>
+            <h1>🍨Sweet Villa🍨</h1>
+            <p>"One Bite, Endless Smiles."</p>
+            <p>"Crafting Sweet Memories Since the First Laddu."</p>
+        </header>
+    </div>
+
+    <div style="text-align:center;">
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Menu</a>
+            <a href="#">Offers</a>
+            <!-- Added a dedicated Cart trigger tab inside your Nav layout -->
+            <button onclick="toggleCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+            <a href="#">Contact</a>
+        </nav>
+    </div>
+
+    <div class="offer">
+    🎉 Special Offer: Buy 2 Kg Sweets & Get 10% OFF 🎉
+    </div>
+
+    <div class="offer" style="background:#b2ff59;color:green;">
+    🌧️ Monsoon Offer: Free Gulab Jamun on Orders Above ₹1000 🌧️
+    </div>
+</div>
+
+<div class="bottom-section">
+    <h2 style="text-align:center; color:#d81b60;">Sweetest Menu</h2>
+
+    <div class="container">
+        <div class="card">
+            <img src="https://tse2.mm.bing.net/th/id/OIP.vuIV8CmZRUHERyJrsMMlDgHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Rasgulla">
+            <h3>Rasgulla</h3>
+            <p>Price : ₹300/kg</p>
+            <button onclick="addToCart('Rasgulla',300)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="https://tse1.mm.bing.net/th/id/OIP.4uLexoTjGyKmwy-HK68H4QHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Gulab Jamun">
+            <h3>Gulab Jamun</h3>
+            <p>Price : ₹280/kg</p>
+            <button onclick="addToCart('Gulab Jamun',280)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="https://images.healthshots.com/healthshots/en/uploads/2024/10/30172142/kaju-katli-sweets.jpg" alt="Kaju Katli">
+            <h3>Kaju Katli</h3>
+            <p>Price : ₹900/kg</p>
+            <button onclick="addToCart('Kaju Katli',900)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="https://th.bing.com/th/id/R.5311cdf1f9571d71397092c764574031?rik=la7U6qYmzLag4g&riu=http%3a%2f%2fwww.murarisweets.com%2fcdn%2fshop%2ffiles%2fMotichoorLaddu4.png%3fv%3d1709528857&ehk=xRrfypU6JhVtYKkyj2m6XeAizfrErpu6wDWcmLUFw88%3d&risl=&pid=ImgRaw&r=0" alt="Motichoor Laddu">
+            <h3>Motichoor Laddu</h3>
+            <p>Price : ₹450/kg</p>
+            <button onclick="addToCart('Motichoor Laddu',450)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="https://tse3.mm.bing.net/th/id/OIP.9ZZ8SQGUSqWQ9kzlbNeP4QHaFj?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Soan Papdi">
+            <h3>Soan Papdi</h3>
+            <p>Price : ₹250/kg</p>
+            <button onclick="addToCart('Soan Papdi',250)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="https://tse3.mm.bing.net/th/id/OIP.cegBW9Zs8i3PJM5utICqKgHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Barfi">
+            <h3>Barfi</h3>
+            <p>Price : ₹500/kg</p>
+            <button onclick="addToCart('Barfi',500)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="https://tse3.mm.bing.net/th/id/OIP.ts4bHpMF4YZ9D0sCVzRsQwHaIi?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Peda">
+            <h3>Peda</h3>
+            <p>Price : ₹420/kg</p>
+            <button onclick="addToCart('Peda',420)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="https://tse1.mm.bing.net/th/id/OIP.EPKhRnd6Nrq3F4Muh8zyHgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Jalebi">
+            <h3>Jalebi</h3>
+            <p>Price : ₹220/kg</p>
+            <button onclick="addToCart('Jalebi',220)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="https://anandams.com/wp-content/uploads/2024/01/Milk-cake-scaled.jpg" alt="Milk Cake">
+            <h3>Milk Cake</h3>
+            <p>Price : ₹550/kg</p>
+            <button onclick="addToCart('Milk Cake',550)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="https://www.subbuskitchen.com/wp-content/uploads/2015/02/Cham-Cham_final4-1-1024x681.jpg" alt="Cham Cham">
+            <h3>Cham Cham</h3>
+            <p>Price : ₹350/kg</p>
+            <button onclick="addToCart('Cham Cham',350)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="https://tse3.mm.bing.net/th/id/OIP.JEAqOiJtHd6yTLTNTIWcggHaGA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Mysore Pak">
+            <h3>Mysore Pak</h3>
+            <p>Price : ₹600/kg</p>
+            <button onclick="addToCart('Mysore Pak',600)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="https://tse3.mm.bing.net/th/id/OIP.lqCYRSSk40WmYK7TvYzslwHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Kalakand">
+            <h3>Kalakand</h3>
+            <p>Price : ₹480/kg</p>

@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SWEET'S VILLA</title>
+
+<style>
+
+body{
+    margin:0;
+    text-align:center;
+    font-family:Poppins;
+}   
+
+
+#cartBox{
+    position:absolute;
+    top:20px;
+    right:20px;
+
+    width:250px;
+    background:white;
+    border:2px solid rgb(237, 72, 138);
+    border-radius:10px;
+    padding:10px;
+
+    text-align:left;
+    box-shadow:0 0 10px gray;
+}
+
+
+
+#cartIcon{
+
+    position:fixed;
+    top:20px;
+    right:20px;
+
+    background:rgb(200, 58, 82);
+    color:white;
+
+    padding:12px 20px;
+
+    border-radius:30px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+    z-index:1000;
+
+}
+
+#cartSidebar{
+
+    position:fixed;
+
+    top:0;
+
+    right:-350px;
+
+    width:320px;
+
+    height:100%;
+
+    background:white;
+
+    box-shadow:-5px 0 15px rgba(0,0,0,.3);
+
+    transition:.4s;
+
+    padding:20px;
+
+    overflow-y:auto;
+
+    z-index:999;
+
+}
+
+#cartSidebar.active{
+
+    right:0;
+
+}
+
+.cartHeader{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.closeBtn{
+
+    font-size:24px;
+
+    cursor:pointer;
+
+    color:red;
+
+}
+
+#cartItems p{
+
+    padding:8px;
+
+    border-bottom:1px solid #ddd;
+
+}
+
+
+.top-section{
+    background-image:url("https://img.freepik.com/premium-photo/diwali-diya-red-background-sweets-mithai-indian-thali-arranged-decorative-background_239950-190.jpg?w=826");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+    padding:40px 0;
+    position: relative;
+    clip-path:circle();
+
+}
+
+
+.bottom-section{
+    background-image:url("https://tse4.mm.bing.net/th/id/OIP.gTCtT2zuNn1ql6BSWf50JAHaE8?r=0&w=750&h=500&rs=1&pid=ImgDetMain&o=7&rm=3");
+    background-size:cover;
+    background-position:center;
+    background-repeat:6s;
+    background-attachment:fixed;
+    padding:40px 0;
+    margin-bottom:20px;
+    
+}
+
+
+header {
+    display:inline-block;
+    background:#9c093f0a;
+    font-family:Papyrus;
+    color:white;
+    text-align:center;
+    padding:15px 30px;
+    border-radius:15px;
+    margin:5px auto;
+}
+
+body{
+    margin:0;
+    text-align:center;
+    font-family: sans-serif;
+}
+    
+nav{
+    display:inline-block;
+    background:#7b1f1fe7;
+    padding:8px 20px;
+    border-radius:25px;
+    margin:10px auto;
+}
+
+nav a{
+    color:rgb(221, 204, 213);
+    text-decoration:none;
+    padding:8px 15px;
+    margin:0 5px;
+    font-size:16px;
+    font-weight:bold;
+    display:inline-block;
+}
+
+
+
+.offer{
+    background:#bab475;
+    color:rgb(239, 235, 235);
+    text-align:center;
+    padding:10px;
+    font-size:18px;
+    font-weight:bold;
+    width:70%;
+    margin:15px auto;
+    border-radius:30px;
+    
+}
+
+.container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+    padding:20px;
+}
+
+.card{
+    width:280px;
+    background:white;
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+    text-align:center;
+    padding-bottom:15px;
+    border:3px solid rgb(110, 22, 22);
+    padding:15px;
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    transition: transform 2.4s ease;
+}
+
+.card img:hover{
+    transform: translatez(100px)  scale(1.2);
+}
+
+.card h3{
+    margin:10px 0 5px;
+}
+
+.card p{
+    margin:5px 0 10px;
+}
+
+
+  .card{
+    overflow:hidden;
+
+border-radius:10px;
+  }
+/* 
+  .card{
+    overflow:hidden;
+}
+ */
+
+
+button{
+    background:#e91e63;
+    color:white;
+    border:none;
+    padding:10px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#c2185b;
+}
+
+footer{
+    display:inline-block;
+    background:#d42162a5;
+    font-family:cursive;
+    color:white;
+    text-align:center;
+    padding:15px 30px;
+    border-radius:15px;
+    margin:5px auto;
+}
+
+.menu {
+  position: relative;
+  display: inline-block;
+}
+
+.menu-content {
+  display: none;
+  position: absolute;
+  background-color: #d73956f0;
+  min-width: 160px;
+  box-shadow: 0 8px 16px rgb(74, 48, 48);
+}
+
+.menu-content a {
+  color: rgb(232, 216, 216);
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+.menu:hover .menu-content {
+  display: block;
+}
+
+.carousel-image{
+    width:100%;
+    height:50px;
+    object-fit:cover
+
+}
+
+</style>
+
+</head>
+
+<body>
+    <marquee>Don't forget to check out our special diwali offers! Keep Scrolling and add your favourite sweets in cart ASAP!!!! Grab the Offer Soon!</marquee>
+    
+<div class="top-section">
+    <div id="cartIcon" onclick="toggleCart()">
+    🛒 Cart (<span id="cartCount">0</span>)
+</div>
+<div id="cartSidebar">
+
+    <div class="cartHeader">
+        <h2>🛒 My Cart</h2>
+        <span class="closeBtn" onclick="toggleCart()">✖</span>
+    </div>
+
+    <div id="cartItems"></div>
+
+    <h3>Total : ₹<span id="total">0</span></h3>
+
+    <select id="payment">
+        <option>Select Payment</option>
+        <option>Cash</option>
+        <option>UPI</option>
+        <option>Card</option>
+    </select>
+
+    <br><br>
+
+    <button onclick="checkout()">Checkout</button>
+
+</div>
+
+    
+    
+
+<div class="top-bar">
+
+<header>
+    <h1>Sweet Villa</h1>
+    <p>"One Bite, Endless Smiles."</p>
+</header>
+
+</div>
+</div>
+
+<nav>
+  <div class="menu">
+    <a href="index.html">Home</a>
+    <div class="menu-content">
+      <a href="about.html">About Us</a>
+      <a href="team.html">Our Team</a>
+      <a href="team.html">Instagram</a>
+    </div>
+</div>
+  <div class="menu">
+    <a href="menu.html">Menu</a>
+    <div class="menu-content">
+      <a href="veg.html">State Specials</a>
+      <a href="nonveg.html">Dry Fruits</a>
+      <a href="desserts.html">Desserts</a>
+      <a href="combo.html">Special Sharbat</a>
+    </div>
+  </div>
+
+  <div class="menu">
+    <a href="offers.html">Offers</a>
+    <div class="menu-content">
+      <a href="seasonal.html">Seasonal Deals</a>
+      <a href="combo.html">Combo Offers</a>
+      <a href="combo.html">Gifts Offers</a>
+    </div>
+  </div>
+
+  <div class="menu">
+    <a href="contact.html">Contact</a>
+    <div class="menu-content">
+      <a href="support.html">Customer Support</a>
+      <a href="support.html">Whatsapp</a>
+      <a href="location.html">Our Location</a>
+    </div>
+  </div>
+</nav>
+</div>
+
+
+
+<div class="offer"style="background:#3a5a15;color:rgb(210, 221, 210);">
+🎉 Special Offer: Buy 2 Kg Sweets & Get 10% OFF 🎉
+</div>
+
+<div class="offer" style="background:#3a5a15;color:rgb(210, 221, 210);">
+🌧️ Monsoon Offer: Free Gulab Jamun on Orders Above ₹1000 🌧️
+</div>
+
+
+
+<div class="bottom-section">
+    
+<marquee direction="Right">Free Home Delivery Available on Order above ₹500. Get a free bonous drink of your choice on order above 1000</marquee>
+   
+<marquee direction="Right">
+        Stay Connected to us by downloading our app and keep checking for exciting sweet boxes offer every festive season and off seaosn's 
+</marquee>
+
+ <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
+
+  <div class="carousel-inner">
+
+    <div class="carousel-item active">
+      <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_400/RX_THUMBNAIL/IMAGES/VENDOR/2025/2/4/96ed1781-7452-460b-bd39-3ba0eb332553_1038275%20(1).jpg" class="d-block w-100 carousel-img" alt="...">
+    </div>
+
+    <div class="carousel-item">
+      <img src="https://tse2.mm.bing.net/th/id/OIP.ESJaVf4FgNZTX93NaTkeyAHaEJ?r=0&cb=thfc1falcon4&rs=1&pid=ImgDetMain&o=7&rm=3" class="d-block w-100 carousel-img" alt="...">
+    </div>
+
+    <div class="carousel-item">
+      <img src="https://tse4.mm.bing.net/th/id/OIP.7BUwWyDuqsck8YaOdpkR1wHaIY?r=0&cb=thfc1falcon4&rs=1&pid=ImgDetMain&o=7&rm=3" class="d-block w-100 carousel-img" alt="...">
+    </div>
+
+  </div>
+
+</div>
+</div>
+</div>
+
+    <div class="bottom-section">
+<h2 style="text-align:center;
+color:#d81b60;">Menu</h2>
+
+
+<div class="container">
+
+<div class="card">
+<img src="https://tse2.mm.bing.net/th/id/OIP.vuIV8CmZRUHERyJrsMMlDgHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Rasgulla">
+<h3>Rasgulla</h3>
+<p>Price : ₹300/kg</p>
+<button onclick="addToCart('Rasgulla',300)">Add to Cart</button>
+</div>
+
+
+<div class="card">
+<img src="https://tse1.mm.bing.net/th/id/OIP.4uLexoTjGyKmwy-HK68H4QHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Gulab Jamun">
+<h3>Gulab Jamun</h3>
+<p>Price : ₹280/kg</p>
+<button onclick="addToCart('Gulab Jamun',280)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.healthshots.com/healthshots/en/uploads/2024/10/30172142/kaju-katli-sweets.jpg" alt="Kaju Katli">
+<h3>Kaju Katli</h3>
+<p>Price : ₹900/kg</p>
+<button onclick="addToCart('Kaju Katli',900)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://th.bing.com/th/id/R.5311cdf1f9571d71397092c764574031?rik=la7U6qYmzLag4g&riu=http%3a%2f%2fwww.murarisweets.com%2fcdn%2fshop%2ffiles%2fMotichoorLaddu4.png%3fv%3d1709528857&ehk=xRrfypU6JhVtYKkyj2m6XeAizfrErpu6wDWcmLUFw88%3d&risl=&pid=ImgRaw&r=0" alt="Motichoor Laddu">
+<h3>Motichoor Laddu</h3>
+<p>Price : ₹450/kg</p>
+<button onclick="addToCart('Motichoor Laddu',450)">Add to Cart</button>
+</div>
+
+<div class="card">
+    <img src="https://tse3.mm.bing.net/th/id/OIP.9ZZ8SQGUSqWQ9kzlbNeP4QHaFj?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Soan Papdi">
+<h3>Soan Papdi</h3>
+<p>Price : ₹250/kg</p>
+<button onclick="addToCart('Soan Papdi',250)">Add to Cart</button>
+</div>
+
+<div class="card">
+    <img src="https://tse3.mm.bing.net/th/id/OIP.cegBW9Zs8i3PJM5utICqKgHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Barfi">
+<h3>Barfi</h3>
+<p>Price : ₹500/kg</p>
+<button onclick="addToCart('Barfi',500)">Add to Cart</button>
+</div>
+
+<div class="card">
+    <img src="https://tse3.mm.bing.net/th/id/OIP.ts4bHpMF4YZ9D0sCVzRsQwHaIi?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Peda">
+<h3>Peda</h3>
+<p>Price : ₹420/kg</p>
+<button onclick="addToCart('Peda',420)">Add to Cart</button>
+</div>
+
+<div class="card">
+    <img src="https://tse1.mm.bing.net/th/id/OIP.EPKhRnd6Nrq3F4Muh8zyHgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Jalebi">
+<h3>Jalebi</h3>
+<p>Price : ₹220/kg</p>
+<button onclick="addToCart('Jalebi',220)">Add to Cart</button>
+</div>
+
+<div class="card">
+    <img src="https://anandams.com/wp-content/uploads/2024/01/Milk-cake-scaled.jpg" alt="Milk Cake">
+<h3>Milk Cake</h3>
+<p>Price : ₹550/kg</p>
+<button onclick="addToCart('Milk Cake',550)">Add to Cart</button>
+</div>
+
+<div class="card">
+    <img src="https://www.subbuskitchen.com/wp-content/uploads/2015/02/Cham-Cham_final4-1-1024x681.jpg" alt="Cham Cham">
+<h3>Cham Cham</h3>
+<p>Price : ₹350/kg</p>
+<button onclick="addToCart('Cham Cham',350)">Add to Cart</button>
+</div>
+
+<div class="card">
+    <img src="https://tse3.mm.bing.net/th/id/OIP.JEAqOiJtHd6yTLTNTIWcggHaGA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Mysore Pak">
+<h3>Mysore Pak</h3>
+<p>Price : ₹600/kg</p>
+<button onclick="addToCart('Mysore Pak',600)">Add to Cart</button>
+</div>
+
+<div class="card">
+    <img src="https://tse3.mm.bing.net/th/id/OIP.lqCYRSSk40WmYK7TvYzslwHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Kalakand">
+<h3>Kalakand</h3>
+<p>Price : ₹480/kg</p>
+<button onclick="addToCart('Kalakand',480)">Add to Cart</button>
+</div>
+
+
+<div class="card">
+    <img src="https://harekrishnarecipes.com/wp-content/uploads/2024/08/Rabri-Recipe-1024x585.webp" alt="Rabri">
+<h3>Rabri</h3>
+<p>Price : ₹150/kg</p>
+<button onclick="addToCart('Rabri',150)">Add to Cart</button>
+</div>
+
+<div class="card">
+    <img src="https://i.pinimg.com/originals/d4/1a/c4/d41ac466b995aa03fcb33cdde81ffe3b.jpg" alt="Modak">
+<h3>Modak</h3>
+<p>Price : ₹160/kg</p>
+<button onclick="addToCart('Modak',160)">Add to Cart</button>
+</div>
+
+<div class="card">
+    <img src="https://tse3.mm.bing.net/th/id/OIP.X7R27m0eOFszNWltlitglwHaH5?cb=thfvnextfalcon4&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Shrikhand">
+<h3>Shrikhand</h3>
+<p>Price : ₹190/kg</p>
+<button onclick="addToCart('Shrikhand',190)">Add to Cart</button>
+</div>
+
+<div class="card">
+    <img src="https://tse2.mm.bing.net/th/id/OIP._cN0GDB10pzJ8cDgKTzDDgHaEK?cb=thfvnextfalcon4&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Ghevar">
+<h3>Ghevar</h3>
+<p>Price : ₹260/kg</p>
+<button onclick="addToCart('Ghevar',260)">Add to Cart</button>
+</div>
+  
+  <div class="card">
+    <img src="https://tse1.mm.bing.net/th/id/OIP.f3zrx0fsLxjm9BP-WLxsngHaGx?cb=thfvnextfalcon4&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Malpua">
+<h3>Malpua</h3>
+<p>Price : ₹130/kg</p>
+<button onclick="addToCart('Malpua',130)">Add to Cart</button>
+</div>
+
+<div class="card">
+    <img src="https://alchetron.com/cdn/petha-fc870867-ad5c-41f4-be43-7497f4b3211-resize-750.jpeg" alt="Angori Petha">
+<h3>Angori Petha</h3>
+<p>Price : ₹170/kg</p>
+<button onclick="addToCart('Angori Petha',170)">Add to Cart</button>
+</div>
+
+<div class="card">
+    <img src="https://www.cadburydessertscorner.com/hs-fs/hubfs/dc-website-2022/articles/sandesh-for-guru-purnima-a-light-bengali-sweet-with-rose-saffron-flavor/sandesh-a-bengali-sweet-recipe-step-by-step.webp?width=1015&height=571&name=sandesh-a-bengali-sweet-recipe-step-by-step.webp" alt="Sandesh">
+<h3>Sandesh</h3>
+<p>Price : ₹200/kg</p>
+<button onclick="addToCart('Sandesh',200)">Add to Cart</button>
+</div>
+
+<div class="card">
+    <img src="https://tse3.mm.bing.net/th/id/OIP._kIlYcnWDi18Xvnp5IGEiAHaHa?r=0&cb=thfc1falcon4&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Besan Laddu">
+<h3>Besan Laddu</h3>
+<p>Price : ₹70/kg</p>
+<button onclick="addToCart('Besan Laddu',70)">Add to Cart</button>
+</div>
+
+<div class="card image-card">
+    <img src="https://tse4.mm.bing.net/th/id/OIP.faUIONITBvl20FRlyhpgMQHaHa?r=0&cb=thfc1falcon4&rs=1&pid=ImgDetMain&o=7&rm=3"alt="Cashews">
+<h3>Dry Fruit Cake</h3>
+<p>Price : ₹150/kg</p>
+<button onclick="addToCart('Dry Fruit Cake',150)">Add to Cart</button>
+</div>
+
+<div class="card" style="width:30rem;">
+  <img src="https://khoyamithai.com/cdn/shop/files/DSC04762.jpg?v=1727936066&width=3376" class="card-img-top" alt="Click">
+  <div class="card-body">
+    <h5 class="card-title" style="font-style:bold; color: #d81b60;">SWEET BOXES</h5>
+    <p class="card-text">Now You Can Make Your Own Customized Sweet boxes with various flavors of sweets and designes of your choice</p>
+  </div>
+  <ul class="list-group list-group-flush">
+    <li class="list-group-item">Dry Fruits</li>
+    <li class="list-group-item">Mewa Boxes</li>
+    <li class="list-group-item">Your Own Choice</li>
+  </ul>
+  <div class="card-body">
+    <a href="#" class="card-link">Check More Items</a>
+  </div>
+</div>
+
+<div class="card image-card">
+    <img src="https://thumbs.dreamstime.com/b/caramelized-cashews-delight-sweet-savory-snack-ornate-bowl-tantalizing-taste-buds-ornate-bowl-filled-glistening-364683271.jpg"alt="Cashews">
+<h3>Caramelized Cashews</h3>
+<p>Price : ₹150/kg</p>
+<button onclick="addToCart('Caramelized Cashews',150)">Add to Cart</button>
+</div>
+</div>
+
+</div>
+
+<h2 style="text-align:center; background:#58122bef;
+    color:white;">🥤 Bonus Items 🥤</h2>
+
+<div class="container">
+
+<div class="card">
+    <img src="https://th.bing.com/th/id/OIP.uxoMiqWhmGAWuT3LLUAo-gHaE8?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Kulfi">
+    <h3>Kulfi</h3>
+    <p>Price : ₹80/Stick</p>
+    <button onclick="addToCart('Kulfi',80)">Add to Cart</button>
+</div>
+
+<div class="card">
+    <img src="https://th.bing.com/th/id/OIP.Np28IpNh1lTHwyhrY0eAAQHaHa?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Lassi">
+    <h3>Sweet Lassi</h3>
+    <p>Price : ₹70/Glass</p>
+    <button onclick="addToCart('Lassi',70)">Add to Cart</button>
+</div>
+
+<div class="card">
+    <img src="https://tse1.explicit.bing.net/th/id/OIP.O0tmYwdShyuDaAsrwDpPBQHaLH?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Rose Milk">
+    <h3>Rose Milk</h3>
+    <p>Price : ₹60/Glass</p>
+    <button onclick="addToCart('Rose Milk',60)">Add to Cart</button>
+</div>
+
+<div class="card">
+    <img src="https://www.sweethomecook.com/wp-content/uploads/2025/03/homemade-vanilla-ice-cream-1-1152x1536.jpg" alt="Ice Cream">
+    <h3>Ice Cream</h3>
+    <p>Price : ₹120/Cup</p>
+    <button onclick="addToCart('Ice Cream',120)">Add to Cart</button>
+</div>
+
+</div>
+
+<footer>
+
+<h2>Sweet Villa</h2>
+
+<p>Owner : Ankita Mishra</p>
+
+<p>Address : Jagatpura, JTM Mall, 2nd Floor, Jaipur, Rajasthan</p>
+
+<p>Contact : 7052480933</p>
+
+<p>Email : ankita.m62</p>
+
+<p>Thank You! Visit Again 😊</p>
+
+<marquee style="background-color: #360114;">"शुद्ध देशी घी और प्यार की मिठास, हर निवाला जैसे उत्सव का एहसास!"</marquee>
+</footer>
+</div>
+<marquee direction="left" style="background-color: #8b164da8; padding: 12px; font-size: 26px; font-weight: bold; font-family: 'Arial', sans-serif;"> Taste में Purity, Sweets में Love—एक बार खाओगे, तो Craving कभी नहीं रुकेगी! </marquee>
+
+<script>
+
+let cart = [];
+
+function toggleCart(){
+    document.getElementById("cartSidebar").classList.toggle("active");
+}
+
+function addToCart(name, price){
+
+    let item = cart.find(product => product.name === name);
+
+    if(item){
+        item.quantity++;
+    }
+    else{
+        cart.push({
+            name:name,
+            price:price,
+            quantity:1
+        });
+    }
+
+    updateCart();
+}
+
+function updateCart(){
+
+    let cartItems = document.getElementById("cartItems");
+
+    cartItems.innerHTML="";
+
+    let total=0;
+    let count=0;
+
+    cart.forEach((item,index)=>{
+
+        total += item.price * item.quantity;
+        count += item.quantity;
+
+        cartItems.innerHTML += `
+
+        <div class="cartItem">
+
+            <div>
+
+                <h4>${item.name}</h4>
+
+                <p>₹${item.price}</p>
+
+            </div>
+
+            <div>
+
+                <button onclick="decrease(${index})">−</button>
+
+                <span>${item.quantity}</span>
+
+                <button onclick="increase(${index})">+</button>
+
+                <button onclick="removeItem(${index})">🗑</button>
+
+            </div>
+
+        </div>
+
+        `;
+
+    });
+
+    document.getElementById("cartCount").innerHTML=count;
+    document.getElementById("total").innerHTML=total;
+
+}
+
+function increase(index){
+
+    cart[index].quantity++;
+
+    updateCart();
+
+}
+
+function decrease(index){
+
+    if(cart[index].quantity>1){
+
+        cart[index].quantity--;
+
+    }
+
+    else{
+
+        cart.splice(index,1);
+
+    }
+
+    updateCart();
+
+}
+
+function removeItem(index){
+
+    cart.splice(index,1);
+
+    updateCart();
+
+}
+
+function checkout(){
+
+    if(cart.length==0){
+
+        alert("Cart is Empty!");
+
+        return;
+
+    }
+
+    let payment=document.getElementById("payment").value;
+
+    if(payment==""){
+
+        alert("Please Select Payment Method");
+
+        return;
+
+    }
+
+    alert("Order Placed Successfully!\nPayment : "+payment);
+
+    cart=[];
+
+    updateCart();
+
+    toggleCart();
+
+}
+
+</script>
+
+</script>
+</body>
+</html>
